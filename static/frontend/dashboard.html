@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html class="light" lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Atelier AI - Dashboard</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+tailwind.config = {
+  darkMode: "class",
+  theme: { extend: {
+    colors: {
+      "primary-dim": "#004fab","secondary": "#526074","on-background": "#1a202c","inverse-surface": "#0b0f10",
+      "primary-fixed": "#d8e2ff","tertiary-container": "#d3ceef","on-surface-variant": "#4a5568",
+      "surface-container-lowest": "#ffffff","on-tertiary": "#fcf7ff","tertiary-dim": "#53506b",
+      "tertiary-fixed": "#d3ceef","error": "#e53e3e","on-secondary-fixed": "#324053",
+      "surface-container-high": "#edf2f7","on-secondary": "#f8f8ff","surface-container-highest": "#e2e8f0",
+      "surface-variant": "#e2e8f0","secondary-fixed": "#d5e3fc","on-secondary-container": "#2d3748",
+      "surface-container": "#f1f5f9","on-primary": "#ffffff","secondary-container": "#d5e3fc",
+      "on-tertiary-fixed": "#34314b","on-primary-container": "#004eaa","on-secondary-fixed-variant": "#4e5c71",
+      "on-error-container": "#7b241c","background": "#f8fafc","primary-fixed-dim": "#c3d4ff",
+      "outline-variant": "#cbd5e0","surface-dim": "#e2e8f0","on-tertiary-fixed-variant": "#504e69",
+      "primary-container": "#eef2ff","on-tertiary-container": "#47445f","surface-tint": "#005ac2",
+      "surface": "#f8fafc","outline": "#a0aec0","surface-bright": "#f8fafc","surface-container-low": "#f7fafc",
+      "primary": "#005ac2","tertiary-fixed-dim": "#c5c0e0","error-container": "#fed7d7",
+      "tertiary": "#5f5c78","on-surface": "#1a202c","error-dim": "#4e0309","on-error": "#fff7f6",
+      "on-primary-fixed-variant": "#0057bd","secondary-fixed-dim": "#c7d5ed","inverse-primary": "#4d8eff",
+      "on-primary-fixed": "#003c86","secondary-dim": "#465468","inverse-on-surface": "#718096"
+    },
+    borderRadius: { "DEFAULT": "0.25rem","lg": "0.5rem","xl": "1rem","2xl": "1.5rem" },
+    fontFamily: { "headline": ["Manrope"],"body": ["Inter"],"label": ["Inter"] }
+  }}
+}
+</script>
+<style>
+  body { font-family: 'Inter', sans-serif; line-height: 1.6; }
+  h1,h2,h3,.headline { font-family: 'Manrope', sans-serif; letter-spacing: -0.025em; line-height: 1.2; }
+  .material-symbols-outlined { font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24; }
+  .glass-panel { background: rgba(255,255,255,0.85); backdrop-filter: blur(24px); }
+  .deep-shadow { box-shadow: 0 10px 25px -5px rgba(0,0,0,.05),0 8px 10px -6px rgba(0,0,0,.05); }
+  .deep-shadow-hover { transition: all .3s cubic-bezier(.4,0,.2,1); }
+  .deep-shadow-hover:hover { box-shadow: 0 20px 25px -5px rgba(0,0,0,.08),0 10px 10px -6px rgba(0,0,0,.08); transform: translateY(-2px); }
+  .primary-gradient { background: linear-gradient(135deg,#0066dc 0%,#004fab 100%); }
+  .ghost-border { border: 1px solid rgba(169,180,185,0.2); }
+  .input-glow:focus { box-shadow: 0 0 0 4px rgba(0,90,194,0.1); }
+  .skeleton { background: linear-gradient(90deg,#f0f0f0 25%,#e0e0e0 50%,#f0f0f0 75%); background-size:200% 100%; animation: shimmer 1.5s infinite; }
+  @keyframes shimmer { 0%{background-position:200% 0} 100%{background-position:-200% 0} }
+</style>
+</head>
+<body class="bg-background text-on-surface flex min-h-screen overflow-hidden">
+<script src="/static/frontend/api.js"></script>
+
+<!-- Sidebar -->
+<aside class="flex flex-col h-screen w-64 py-8 px-5 bg-white border-r border-slate-200/60 hidden md:flex shrink-0">
+  <div class="mb-10 px-2 flex items-center gap-3">
+    <div class="w-11 h-11 primary-gradient rounded-2xl flex items-center justify-center text-white shadow-md">
+      <span class="material-symbols-outlined text-2xl">polymer</span>
+    </div>
+    <div>
+      <h1 class="text-xl font-extrabold tracking-tight text-slate-900">Atelier AI</h1>
+      <p class="text-[10px] text-on-surface-variant font-bold uppercase tracking-wider opacity-60">Intelligent Canvas</p>
+    </div>
+  </div>
+  <nav class="flex-1 space-y-2">
+    <a class="flex items-center gap-3 px-4 py-3 rounded-xl transition-all duration-150 text-primary font-bold bg-primary/5 active:scale-95" href="/dashboard">
+      <span class="material-symbols-outlined">dashboard</span><span class="font-label text-sm">Dashboard</span>
+    </a>
+    <a class="flex items-center gap-3 px-4 py-3 rounded-xl transition-colors text-slate-500 hover:text-slate-900 hover:bg-slate-100/80" href="/datasets-page">
+      <span class="material-symbols-outlined">database</span><span class="font-label text-sm font-medium">Datasets</span>
+    </a>
+    <a class="flex items-center gap-3 px-4 py-3 rounded-xl transition-colors text-slate-500 hover:text-slate-900 hover:bg-slate-100/80" href="/chat">
+      <span class="material-symbols-outlined">smart_toy</span><span class="font-label text-sm font-medium">AI Chat</span>
+    </a>
+    <a class="flex items-center gap-3 px-4 py-3 rounded-xl transition-colors text-slate-500 hover:text-slate-900 hover:bg-slate-100/80" href="/insights-page">
+      <span class="material-symbols-outlined">lightbulb</span><span class="font-label text-sm font-medium">Insights</span>
+    </a>
+    <a class="flex items-center gap-3 px-4 py-3 rounded-xl transition-colors text-slate-500 hover:text-slate-900 hover:bg-slate-100/80" href="/analytics-page">
+      <span class="material-symbols-outlined">analytics</span><span class="font-label text-sm font-medium">Analytics</span>
+    </a>
+  </nav>
+  <div class="mt-auto pt-8 border-t border-slate-100 space-y-2">
+    <button onclick="logout()" class="w-full flex items-center gap-3 px-4 py-3 rounded-xl transition-colors text-slate-500 hover:text-red-600 hover:bg-red-50">
+      <span class="material-symbols-outlined text-xl">logout</span>
+      <span class="font-label text-sm font-medium">Sign Out</span>
+    </button>
+  </div>
+</aside>
+
+<!-- Main -->
+<main class="flex-1 flex flex-col h-full overflow-hidden relative">
+  <header class="flex justify-between items-center h-20 px-10 w-full sticky top-0 z-40 bg-white/90 backdrop-blur-xl border-b border-slate-200/50">
+    <div class="flex items-center flex-1 max-w-xl">
+      <div class="relative w-full">
+        <span class="material-symbols-outlined absolute left-4 top-1/2 -translate-y-1/2 text-slate-400 text-xl">search</span>
+        <input class="w-full bg-slate-50 border border-slate-200/60 rounded-xl pl-12 pr-4 py-2.5 text-sm focus:ring-0 focus:border-primary/50 input-glow transition-all outline-none" placeholder="Search datasets, reports, or queries..." type="text"/>
+      </div>
+    </div>
+    <div class="flex items-center gap-5 ml-8">
+      <div class="h-8 w-px bg-slate-200 mx-1"></div>
+      <div class="text-right hidden sm:block">
+        <p class="text-sm font-bold text-slate-900 leading-tight user-name-display">Loading...</p>
+        <p class="text-[10px] text-primary font-bold uppercase tracking-widest">Administrator</p>
+      </div>
+      <div class="w-10 h-10 rounded-full bg-primary/10 flex items-center justify-center text-primary font-bold text-sm">
+        <span class="material-symbols-outlined">person</span>
+      </div>
+    </div>
+  </header>
+
+  <div class="flex-1 overflow-y-auto p-10 space-y-12 scroll-smooth">
+    <!-- Hero heading & dataset selector -->
+    <div class="flex flex-col md:flex-row md:items-end justify-between gap-8">
+      <div>
+        <h2 class="text-3xl font-extrabold text-slate-900">Canvas Overview</h2>
+        <p class="text-slate-500 mt-2 text-lg font-medium">Live analytics dashboard</p>
+      </div>
+      <div class="flex items-center gap-3">
+        <label class="text-xs font-bold text-slate-500 uppercase tracking-widest">Dataset</label>
+        <select id="dataset-select" onchange="loadDashboard()"
+          class="bg-white border border-slate-200 rounded-xl px-4 py-2.5 text-sm font-semibold focus:ring-2 focus:ring-primary/20 outline-none min-w-[200px]">
+          <option value="">— Select a dataset —</option>
+        </select>
+      </div>
+    </div>
+
+    <!-- KPI Cards -->
+    <div id="kpi-grid" class="grid grid-cols-1 md:grid-cols-3 gap-8">
+      <!-- Empty state -->
+      <div class="md:col-span-3 bg-white p-10 rounded-xl ghost-border deep-shadow text-center">
+        <span class="material-symbols-outlined text-5xl text-slate-300 mb-4 block">analytics</span>
+        <p class="text-slate-500 font-medium">Select a dataset above to load dashboard metrics</p>
+      </div>
+    </div>
+
+    <!-- Recent Datasets Table -->
+    <div class="bg-white rounded-xl p-10 ghost-border deep-shadow">
+      <div class="flex items-center justify-between mb-10">
+        <div>
+          <h3 class="text-2xl font-extrabold text-slate-900">Your Datasets</h3>
+          <p class="text-slate-500 text-sm mt-1 font-medium">All uploaded data sources available for analysis</p>
+        </div>
+        <a href="/datasets-page" class="text-primary font-extrabold text-sm hover:underline decoration-2 underline-offset-4 px-4 py-2 hover:bg-primary/5 rounded-lg transition-colors">
+          Manage Datasets
+        </a>
+      </div>
+      <div class="overflow-x-auto">
+        <table class="w-full text-left border-collapse">
+          <thead>
+            <tr class="text-[10px] uppercase font-extrabold tracking-widest text-slate-400 border-b border-slate-100">
+              <th class="pb-5 px-4">Name</th>
+              <th class="pb-5 px-4">Rows</th>
+              <th class="pb-5 px-4">Created</th>
+              <th class="pb-5 px-4 text-right">Actions</th>
+            </tr>
+          </thead>
+          <tbody id="datasets-tbody" class="divide-y divide-slate-50">
+            <tr><td colspan="4" class="py-8 text-center text-slate-400 text-sm">Loading datasets...</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- Recent Queries -->
+    <div class="bg-white rounded-xl p-10 ghost-border deep-shadow">
+      <div class="flex items-center justify-between mb-8">
+        <h3 class="text-2xl font-extrabold text-slate-900">Recent Queries</h3>
+        <a href="/analytics-page" class="text-primary font-extrabold text-sm hover:underline px-4 py-2 hover:bg-primary/5 rounded-lg transition-colors">View All</a>
+      </div>
+      <div id="recent-queries" class="space-y-3">
+        <p class="text-center text-slate-400 text-sm py-6">Loading recent queries...</p>
+      </div>
+    </div>
+  </div>
+</main>
+
+<!-- FAB -->
+<a href="/analytics-page" class="fixed bottom-10 right-10 w-16 h-16 primary-gradient rounded-2xl shadow-2xl shadow-primary/40 flex items-center justify-center text-white hover:scale-110 active:scale-95 transition-all group z-50">
+  <span class="material-symbols-outlined text-3xl">add</span>
+  <div class="absolute right-full mr-6 bg-slate-900 text-white text-xs font-black py-2.5 px-5 rounded-xl opacity-0 group-hover:opacity-100 transition-all pointer-events-none whitespace-nowrap shadow-xl">New Query</div>
+</a>
+
+<script>
+requireAuth();
+fillUserNav();
+
+let datasets = [];
+
+async function init() {
+  await loadDatasets();
+  await loadRecentQueries();
+}
+
+async function loadDatasets() {
+  try {
+    datasets = await apiFetch('/datasets/');
+    const select = document.getElementById('dataset-select');
+    select.innerHTML = '<option value="">— Select a dataset —</option>';
+    datasets.forEach(d => {
+      const opt = document.createElement('option');
+      opt.value = d.id; opt.textContent = d.name;
+      select.appendChild(opt);
+    });
+    renderDatasetsTable(datasets);
+    if (datasets.length > 0) {
+      select.value = datasets[0].id;
+      loadDashboard();
+    }
+  } catch (err) {
+    document.getElementById('datasets-tbody').innerHTML = `<tr><td colspan="4" class="py-8 text-center text-red-500 text-sm">${err.message}</td></tr>`;
+  }
+}
+
+function renderDatasetsTable(datasets) {
+  const tbody = document.getElementById('datasets-tbody');
+  if (!datasets.length) {
+    tbody.innerHTML = `<tr><td colspan="4" class="py-8 text-center text-slate-400 text-sm">No datasets yet. <a href="/datasets-page" class="text-primary font-bold">Upload one</a></td></tr>`;
+    return;
+  }
+  tbody.innerHTML = datasets.map(d => `
+    <tr class="group hover:bg-slate-50/80 transition-colors">
+      <td class="py-4 px-4">
+        <div class="flex items-center gap-3">
+          <div class="w-9 h-9 rounded-xl bg-primary/10 flex items-center justify-center text-primary">
+            <span class="material-symbols-outlined text-lg">table_chart</span>
+          </div>
+          <div>
+            <p class="text-sm font-bold text-slate-900">${esc(d.name)}</p>
+            <p class="text-[10px] text-slate-500 font-medium">${esc(d.description || '')}</p>
+          </div>
+        </div>
+      </td>
+      <td class="py-4 px-4 text-sm font-bold text-slate-700">${fmt(d.row_count)}</td>
+      <td class="py-4 px-4 text-sm text-slate-500 font-medium">${fmtDate(d.created_at)}</td>
+      <td class="py-4 px-4 text-right">
+        <div class="flex gap-2 justify-end">
+          <a href="/analytics-page?dataset=${d.id}" class="px-3 py-1.5 rounded-lg bg-primary/5 text-primary text-xs font-bold hover:bg-primary/10 transition-colors">Query</a>
+          <a href="/chat?dataset=${d.id}" class="px-3 py-1.5 rounded-lg bg-slate-100 text-slate-600 text-xs font-bold hover:bg-slate-200 transition-colors">Chat</a>
+        </div>
+      </td>
+    </tr>
+  `).join('');
+}
+
+async function loadDashboard() {
+  const datasetId = document.getElementById('dataset-select').value;
+  if (!datasetId) return;
+  const grid = document.getElementById('kpi-grid');
+  grid.innerHTML = `<div class="md:col-span-3 text-center py-8 text-slate-400 text-sm">Loading dashboard...</div>`;
+  try {
+    const data = await apiFetch(`/analytics/dashboard/${datasetId}`);
+    renderKPIs(data.metrics || []);
+  } catch (err) {
+    grid.innerHTML = `<div class="md:col-span-3 bg-white p-8 rounded-xl ghost-border deep-shadow text-center"><p class="text-red-500 text-sm">${err.message}</p></div>`;
+  }
+}
+
+function renderKPIs(metrics) {
+  const grid = document.getElementById('kpi-grid');
+  if (!metrics.length) {
+    grid.innerHTML = `<div class="md:col-span-3 bg-white p-8 rounded-xl ghost-border deep-shadow text-center text-slate-400 text-sm">No metrics available for this dataset.</div>`;
+    return;
+  }
+  const icons = ['payments','shopping_cart','group','trending_up','bar_chart','data_usage'];
+  const colors = ['indigo','blue','slate','emerald','purple','amber'];
+  grid.innerHTML = metrics.slice(0, 6).map((m, i) => {
+    const icon = icons[i % icons.length];
+    const col = colors[i % colors.length];
+    const change = m.change != null ? `
+      <div class="flex items-center gap-1.5 ${m.change_direction === 'down' ? 'text-rose-700 bg-rose-50' : 'text-emerald-700 bg-emerald-50'} px-3 py-1.5 rounded-full text-xs font-extrabold">
+        <span class="material-symbols-outlined text-sm">${m.change_direction === 'down' ? 'trending_down' : 'trending_up'}</span>
+        ${Math.abs(m.change).toFixed(1)}%
+      </div>` : '';
+    return `
+    <div class="bg-white p-6 rounded-xl ghost-border deep-shadow deep-shadow-hover">
+      <div class="flex justify-between items-start mb-6">
+        <div class="w-14 h-14 rounded-2xl bg-${col}-50 flex items-center justify-center text-${col}-600">
+          <span class="material-symbols-outlined text-2xl" style="font-variation-settings:'FILL' 1">${icon}</span>
+        </div>
+        ${change}
+      </div>
+      <p class="text-slate-500 font-bold text-xs uppercase tracking-widest mb-1">${esc(m.label)}</p>
+      <h3 class="text-2xl font-extrabold text-slate-900">${esc(String(m.value))}${m.unit ? ' ' + esc(m.unit) : ''}</h3>
+    </div>`;
+  }).join('');
+}
+
+async function loadRecentQueries() {
+  const el = document.getElementById('recent-queries');
+  try {
+    const data = await apiFetch('/analytics/history?page=1&page_size=5');
+    if (!data.queries.length) {
+      el.innerHTML = `<p class="text-center text-slate-400 text-sm py-6">No queries yet. <a href="/analytics-page" class="text-primary font-bold">Ask your first question</a></p>`;
+      return;
+    }
+    el.innerHTML = data.queries.map(q => `
+      <div class="flex items-start gap-4 p-4 rounded-xl hover:bg-slate-50 transition-colors group">
+        <div class="w-9 h-9 rounded-xl bg-primary/10 flex items-center justify-center text-primary shrink-0 mt-0.5">
+          <span class="material-symbols-outlined text-sm">search</span>
+        </div>
+        <div class="flex-1 min-w-0">
+          <p class="text-sm font-semibold text-slate-800 truncate">${esc(q.natural_language_query)}</p>
+          <p class="text-xs text-slate-400 mt-0.5">${fmtDate(q.created_at)} • <span class="px-2 py-0.5 rounded-full text-[10px] font-bold ${q.status === 'completed' ? 'bg-emerald-50 text-emerald-700' : 'bg-red-50 text-red-600'}">${q.status}</span></p>
+        </div>
+        <a href="/analytics-page" class="opacity-0 group-hover:opacity-100 transition-opacity text-primary">
+          <span class="material-symbols-outlined text-sm">arrow_forward</span>
+        </a>
+      </div>
+    `).join('');
+  } catch (err) {
+    el.innerHTML = `<p class="text-center text-red-500 text-sm py-6">${err.message}</p>`;
+  }
+}
+
+function esc(s) {
+  return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+}
+
+init();
+</script>
+</body>
+</html>

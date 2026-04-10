@@ -1,0 +1,26 @@
+# Virtual environments
+.venv/
+venv/
+env/
+
+# Environment variables
+.env
+.env.*
+
+# Python cache
+__pycache__/
+*.pyc
+*.pyo
+
+# VS Code
+.vscode/
+
+# Alembic cache (optional)
+alembic/versions/*.pyc
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log

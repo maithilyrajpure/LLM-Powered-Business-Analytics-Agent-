@@ -1,0 +1,423 @@
+<!DOCTYPE html>
+<html class="light" lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Atelier AI - Insights</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+tailwind.config = {
+  darkMode:"class",
+  theme:{ extend:{
+    colors:{
+      "primary-dim":"#004fab","secondary":"#526074","on-background":"#2a3439",
+      "primary-fixed":"#d8e2ff","tertiary-container":"#d3ceef","on-surface-variant":"#566166",
+      "surface-container-lowest":"#ffffff","on-tertiary":"#fcf7ff","tertiary-dim":"#53506b",
+      "tertiary-fixed":"#d3ceef","error":"#9f403d","on-secondary-fixed":"#324053",
+      "surface-container-high":"#e1e9ee","on-secondary":"#f8f8ff","surface-container-highest":"#d9e4ea",
+      "surface-variant":"#d9e4ea","secondary-fixed":"#d5e3fc","on-secondary-container":"#455367",
+      "surface-container":"#e8eff3","on-primary":"#f7f7ff","secondary-container":"#d5e3fc",
+      "on-tertiary-fixed":"#34314b","on-primary-container":"#004eaa","background":"#f7f9fb",
+      "primary-fixed-dim":"#c3d4ff","outline-variant":"#a9b4b9","surface-dim":"#cfdce3",
+      "primary-container":"#d8e2ff","on-tertiary-container":"#47445f","surface-tint":"#005ac2",
+      "surface":"#f7f9fb","outline":"#717c82","surface-bright":"#f7f9fb","surface-container-low":"#f0f4f7",
+      "primary":"#005ac2","tertiary-fixed-dim":"#c5c0e0","error-container":"#fe8983","tertiary":"#5f5c78",
+      "on-surface":"#2a3439","on-error":"#fff7f6","on-primary-fixed-variant":"#0057bd",
+      "secondary-fixed-dim":"#c7d5ed","inverse-primary":"#4d8eff","on-primary-fixed":"#003c86",
+      "secondary-dim":"#465468","inverse-on-surface":"#9a9d9f"
+    },
+    borderRadius:{"DEFAULT":"0.25rem","lg":"0.5rem","xl":"0.75rem","2xl":"1rem"},
+    fontFamily:{"headline":["Manrope"],"body":["Inter"],"label":["Inter"]}
+  }}
+}
+</script>
+<style>
+  body { font-family:'Inter',sans-serif; }
+  h1,h2,h3,.brand-font { font-family:'Manrope',sans-serif; }
+  .material-symbols-outlined { font-variation-settings:'FILL' 0,'wght' 400,'GRAD' 0,'opsz' 24; }
+  .glass-effect { backdrop-filter:blur(24px); -webkit-backdrop-filter:blur(24px); }
+  .insight-card { transition:transform .3s cubic-bezier(.34,1.56,.64,1),box-shadow .3s ease; }
+  .insight-card:hover { transform:translateY(-4px); box-shadow:0 12px 24px -10px rgba(0,0,0,.08); }
+</style>
+</head>
+<body class="bg-background text-on-surface selection:bg-primary-container selection:text-on-primary-container">
+<script src="/static/frontend/api.js"></script>
+<div class="flex min-h-screen">
+<!-- Sidebar -->
+<aside class="flex flex-col h-screen w-64 py-8 px-6 bg-slate-50 fixed left-0 top-0 z-50 border-r border-slate-100">
+  <div class="flex items-center gap-3 px-2 mb-12">
+    <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-primary to-primary-dim flex items-center justify-center text-white shadow-lg shadow-primary/25">
+      <span class="material-symbols-outlined">auto_awesome</span>
+    </div>
+    <div>
+      <h1 class="text-xl font-extrabold tracking-tight text-slate-900">Atelier AI</h1>
+      <p class="text-[10px] uppercase tracking-[0.15em] text-slate-400 font-bold">Intelligent Canvas</p>
+    </div>
+  </div>
+  <nav class="flex-1 space-y-1.5">
+    <a class="flex items-center gap-3 px-4 py-3 rounded-xl text-slate-500 hover:bg-slate-200/50 hover:text-slate-900 transition-all" href="/dashboard">
+      <span class="material-symbols-outlined">dashboard</span><span class="font-semibold text-sm">Dashboard</span>
+    </a>
+    <a class="flex items-center gap-3 px-4 py-3 rounded-xl text-slate-500 hover:bg-slate-200/50 hover:text-slate-900 transition-all" href="/datasets-page">
+      <span class="material-symbols-outlined">database</span><span class="font-semibold text-sm">Datasets</span>
+    </a>
+    <a class="flex items-center gap-3 px-4 py-3 rounded-xl text-slate-500 hover:bg-slate-200/50 hover:text-slate-900 transition-all" href="/chat">
+      <span class="material-symbols-outlined">smart_toy</span><span class="font-semibold text-sm">AI Chat</span>
+    </a>
+    <a class="flex items-center gap-3 px-4 py-3 rounded-xl text-primary font-bold bg-primary/10 duration-200 shadow-sm" href="/insights-page">
+      <span class="material-symbols-outlined">lightbulb</span><span class="font-bold text-sm">Insights</span>
+    </a>
+    <a class="flex items-center gap-3 px-4 py-3 rounded-xl text-slate-500 hover:bg-slate-200/50 hover:text-slate-900 transition-all" href="/analytics-page">
+      <span class="material-symbols-outlined">analytics</span><span class="font-semibold text-sm">Analytics</span>
+    </a>
+  </nav>
+  <div class="mt-auto pt-8 border-t border-slate-200/60 space-y-1.5">
+    <button onclick="logout()" class="w-full flex items-center gap-3 px-4 py-3 rounded-xl text-slate-500 hover:bg-red-50 hover:text-red-600 transition-all">
+      <span class="material-symbols-outlined">logout</span><span class="font-semibold text-sm">Sign Out</span>
+    </button>
+  </div>
+</aside>
+
+<!-- Main -->
+<main class="flex-1 ml-64 min-h-screen">
+  <header class="flex justify-between items-center h-20 px-10 w-full sticky top-0 z-40 bg-white/70 backdrop-blur-md border-b border-slate-100/80">
+    <div class="flex items-center flex-1 max-w-2xl">
+      <div class="relative w-full group">
+        <span class="material-symbols-outlined absolute left-4 top-1/2 -translate-y-1/2 text-slate-400 group-focus-within:text-primary transition-colors">search</span>
+        <input id="search-input" oninput="handleSearch()" class="w-full bg-slate-100/50 border border-transparent focus:border-primary/20 focus:bg-white rounded-2xl py-2.5 pl-12 pr-4 focus:ring-4 focus:ring-primary/5 text-sm transition-all placeholder:text-slate-400 font-medium outline-none" placeholder="Semantic search for discoveries..." type="text"/>
+      </div>
+    </div>
+    <div class="flex items-center gap-5 ml-8">
+      <div class="h-8 w-px bg-slate-200 mx-1"></div>
+      <div class="flex items-center gap-3 pl-2">
+        <div class="text-right hidden sm:block">
+          <p class="text-sm font-bold text-slate-900 user-name-display">User</p>
+          <p class="text-[11px] font-semibold text-slate-400 uppercase tracking-tight">Lead Researcher</p>
+        </div>
+        <div class="w-10 h-10 rounded-xl bg-primary/10 flex items-center justify-center text-primary">
+          <span class="material-symbols-outlined text-sm">person</span>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <div class="p-10 max-w-7xl mx-auto">
+    <!-- Hero & Generation Input -->
+    <section class="mb-14">
+      <div class="mb-10">
+        <h2 class="text-5xl font-extrabold tracking-tight text-slate-900 mb-3">Discovery Hub</h2>
+        <p class="text-lg text-slate-500 max-w-2xl leading-relaxed font-medium">Synthesize your data stream into actionable intelligence. Our neural engine uncovers patterns hidden beneath the surface noise.</p>
+      </div>
+      <div class="bg-white rounded-2xl p-8 shadow-[0_8px_30px_rgb(0,0,0,0.04)] border border-slate-100">
+        <div class="flex flex-col md:flex-row gap-5">
+          <div class="flex-1 space-y-3">
+            <textarea id="insight-query" class="w-full bg-slate-50 border-none rounded-xl py-4 px-6 focus:ring-2 focus:ring-primary/20 text-slate-800 placeholder:text-slate-400 font-medium resize-none text-base outline-none" placeholder="What pattern would you like me to explore today? (e.g., 'Analyze market volatility vs user retention')" rows="2"></textarea>
+            <div class="flex items-center gap-3">
+              <label class="text-xs font-bold text-slate-500 uppercase tracking-widest whitespace-nowrap">Dataset</label>
+              <select id="dataset-select" class="flex-1 bg-white border border-slate-200 rounded-xl px-4 py-2.5 text-sm font-semibold focus:ring-2 focus:ring-primary/20 outline-none">
+                <option value="">— Select a dataset —</option>
+              </select>
+            </div>
+          </div>
+          <button onclick="generateInsight()" id="gen-btn"
+            class="bg-primary hover:bg-primary-dim text-white px-10 py-4 rounded-xl font-bold flex items-center justify-center gap-2 shadow-xl shadow-primary/20 hover:shadow-primary/30 transition-all active:scale-[0.98] whitespace-nowrap self-start">
+            <span class="material-symbols-outlined" id="gen-icon">magic_button</span>
+            <span id="gen-text">Generate insight</span>
+          </button>
+        </div>
+        <div class="mt-6 flex items-center gap-3">
+          <span class="text-[11px] font-extrabold text-slate-400 uppercase tracking-[0.1em]">Suggested:</span>
+          <div class="flex flex-wrap gap-2">
+            <button onclick="setSuggestion(this)" class="text-xs font-bold bg-slate-100 text-slate-600 px-4 py-1.5 rounded-full hover:bg-primary-container hover:text-primary transition-colors">Q3 Growth Vectors</button>
+            <button onclick="setSuggestion(this)" class="text-xs font-bold bg-slate-100 text-slate-600 px-4 py-1.5 rounded-full hover:bg-primary-container hover:text-primary transition-colors">Churn Anomalies</button>
+            <button onclick="setSuggestion(this)" class="text-xs font-bold bg-slate-100 text-slate-600 px-4 py-1.5 rounded-full hover:bg-primary-container hover:text-primary transition-colors">Resource Allocation</button>
+            <button onclick="setSuggestion(this)" class="text-xs font-bold bg-slate-100 text-slate-600 px-4 py-1.5 rounded-full hover:bg-primary-container hover:text-primary transition-colors">Top performing segments</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Error banner -->
+    <div id="error-banner" class="hidden mb-8 p-4 bg-red-50 border border-red-200 rounded-xl text-red-700 text-sm font-medium"></div>
+
+    <!-- Generated insight (newly generated, shown at top) -->
+    <div id="generated-insight-container" class="hidden mb-8"></div>
+
+    <!-- Insights Grid -->
+    <div id="insights-grid" class="grid grid-cols-1 md:grid-cols-12 gap-8">
+      <div class="md:col-span-12 text-center py-16 text-slate-400">
+        <span class="material-symbols-outlined text-5xl mb-4 block">lightbulb</span>
+        <p class="font-medium">No insights yet. Select a dataset and generate your first insight above.</p>
+        <p class="text-sm mt-2">Previously generated insights will appear here.</p>
+      </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="mt-20 pt-10 border-t border-slate-100 flex flex-col md:flex-row justify-between items-center gap-4 text-slate-400">
+      <p class="text-xs font-bold uppercase tracking-widest">Powered by Atelier AI Neural Engine</p>
+      <div class="flex gap-8">
+        <a class="text-xs font-extrabold hover:text-primary transition-colors uppercase tracking-widest" href="/datasets-page">Manage Datasets</a>
+        <a class="text-xs font-extrabold hover:text-primary transition-colors uppercase tracking-widest" href="/analytics-page">Analytics</a>
+      </div>
+    </footer>
+  </div>
+</main>
+</div>
+
+<script>
+requireAuth();
+fillUserNav();
+
+let allInsights = [];
+let searchTimeout = null;
+
+async function init() {
+  const datasets = await apiFetch('/datasets/');
+  const sel = document.getElementById('dataset-select');
+  datasets.forEach(d => {
+    const o = document.createElement('option');
+    o.value = d.id; o.textContent = d.name; sel.appendChild(o);
+  });
+  const params = new URLSearchParams(location.search);
+  const pid = params.get('dataset');
+  if (pid) sel.value = pid;
+
+  await loadInsights();
+}
+
+async function loadInsights(datasetId) {
+  const grid = document.getElementById('insights-grid');
+  grid.innerHTML = `<div class="md:col-span-12 text-center py-8 text-slate-400 text-sm">Loading insights...</div>`;
+  try {
+    const path = datasetId ? `/insights/?dataset_id=${datasetId}&limit=20` : '/insights/?limit=20';
+    allInsights = await apiFetch(path);
+    renderInsights(allInsights);
+  } catch (err) {
+    grid.innerHTML = `<div class="md:col-span-12 text-center py-8 text-red-500 text-sm">${esc(err.message)}</div>`;
+  }
+}
+
+function renderInsights(insights) {
+  const grid = document.getElementById('insights-grid');
+  if (!insights.length) {
+    grid.innerHTML = `
+      <div class="md:col-span-12 text-center py-16 text-slate-400">
+        <span class="material-symbols-outlined text-5xl mb-4 block">lightbulb</span>
+        <p class="font-medium">No insights found. Generate your first insight above.</p>
+      </div>`;
+    return;
+  }
+
+  const icons = ['trending_up','psychology','cloud_done','warning','schedule','bolt','insights','data_exploration'];
+  const colors = [
+    {bg:'bg-primary/10',text:'text-primary'},{bg:'bg-tertiary-container/30',text:'text-tertiary'},
+    {bg:'bg-secondary-container/30',text:'text-secondary'},{bg:'bg-red-50',text:'text-red-600'},
+    {bg:'bg-slate-100',text:'text-slate-600'},{bg:'bg-amber-50',text:'text-amber-600'},
+    {bg:'bg-emerald-50',text:'text-emerald-600'},{bg:'bg-purple-50',text:'text-purple-600'}
+  ];
+
+  // First insight is featured (large), rest are smaller
+  const [featured, ...rest] = insights;
+  const fc = colors[0]; const fi = icons[0];
+
+  let html = `
+    <!-- Featured Insight -->
+    <article class="insight-card md:col-span-8 bg-white rounded-2xl p-8 shadow-sm border border-slate-100 relative group">
+      <div class="flex items-start justify-between mb-8">
+        <div class="p-4 ${fc.bg} rounded-2xl ${fc.text}">
+          <span class="material-symbols-outlined text-3xl">${fi}</span>
+        </div>
+        <div class="flex gap-2">
+          <button onclick="copyInsight('${esc(featured.insight_text)}')" class="w-10 h-10 flex items-center justify-center text-slate-400 hover:bg-slate-50 hover:text-slate-900 rounded-xl transition-colors" title="Copy insight">
+            <span class="material-symbols-outlined">content_copy</span>
+          </button>
+          <button onclick="upvoteInsight('${featured.id}', this)" class="w-10 h-10 flex items-center justify-center text-slate-400 hover:bg-primary/5 hover:text-primary rounded-xl transition-colors" title="Upvote">
+            <span class="material-symbols-outlined">thumb_up</span>
+          </button>
+        </div>
+      </div>
+      <h3 class="text-2xl font-extrabold text-slate-900 mb-4 tracking-tight leading-tight">${esc(featured.title)}</h3>
+      <p class="text-slate-500 text-lg leading-relaxed mb-8 font-medium">${esc(featured.insight_text)}</p>
+      <div class="flex items-center justify-between">
+        <div class="flex items-center gap-3">
+          ${featured.category ? `<span class="text-[11px] font-extrabold text-slate-500 px-3 py-1 bg-slate-100 rounded-full uppercase tracking-wider">${esc(featured.category)}</span>` : ''}
+          <span class="text-xs text-slate-400 font-medium">${fmtDate(featured.created_at)}</span>
+        </div>
+        <span class="text-[11px] font-extrabold text-primary px-4 py-1.5 bg-primary/10 rounded-full uppercase tracking-wider flex items-center gap-1.5">
+          <span class="material-symbols-outlined text-sm">thumb_up</span>${featured.upvotes} upvotes
+        </span>
+      </div>
+    </article>`;
+
+  // Side insights (2 small)
+  const side = rest.slice(0, 2);
+  if (side.length) {
+    html += `<div class="md:col-span-4 flex flex-col gap-8">`;
+    side.forEach((ins, i) => {
+      const c = colors[(i+1) % colors.length];
+      const ic = icons[(i+1) % icons.length];
+      html += `
+        <article class="insight-card flex-1 bg-white rounded-2xl p-8 shadow-sm border border-slate-100 flex flex-col">
+          <div class="flex items-center gap-4 mb-6">
+            <div class="p-3 ${c.bg} rounded-xl ${c.text}">
+              <span class="material-symbols-outlined text-2xl">${ic}</span>
+            </div>
+            <h4 class="font-extrabold text-slate-900 tracking-tight text-sm leading-tight">${esc(ins.title.slice(0,60))}${ins.title.length>60?'...':''}</h4>
+          </div>
+          <p class="text-slate-500 text-sm leading-relaxed mb-auto font-medium">${esc(ins.insight_text.slice(0,180))}${ins.insight_text.length>180?'...':''}</p>
+          <div class="flex gap-2 mt-6">
+            <button onclick="copyInsight('${esc(ins.insight_text)}')" class="flex-1 py-3 bg-slate-50 hover:bg-slate-100 text-slate-700 font-bold rounded-xl flex items-center justify-center gap-2 transition-all text-xs border border-slate-100">
+              <span class="material-symbols-outlined text-sm">content_copy</span>Copy
+            </button>
+            <button onclick="upvoteInsight('${ins.id}', this)" class="py-3 px-4 bg-slate-50 hover:bg-primary/5 hover:text-primary text-slate-500 font-bold rounded-xl flex items-center gap-1.5 transition-all text-xs border border-slate-100">
+              <span class="material-symbols-outlined text-sm">thumb_up</span>${ins.upvotes}
+            </button>
+          </div>
+        </article>`;
+    });
+    html += `</div>`;
+  }
+
+  // Remaining insights as grid
+  const remaining = rest.slice(2);
+  remaining.forEach((ins, i) => {
+    const c = colors[(i+3) % colors.length];
+    const ic = icons[(i+3) % icons.length];
+    const span = i % 3 === 0 ? 'md:col-span-8' : 'md:col-span-4';
+    html += `
+      <article class="insight-card ${span} bg-white rounded-2xl p-8 shadow-sm border border-slate-100 flex flex-col">
+        <div class="flex items-center gap-4 mb-6">
+          <div class="p-3 ${c.bg} rounded-xl ${c.text}">
+            <span class="material-symbols-outlined text-2xl">${ic}</span>
+          </div>
+          <h4 class="font-extrabold text-slate-900 tracking-tight">${esc(ins.title.slice(0,80))}${ins.title.length>80?'...':''}</h4>
+        </div>
+        <p class="text-slate-500 text-base leading-relaxed mb-auto font-medium">${esc(ins.insight_text.slice(0,300))}${ins.insight_text.length>300?'...':''}</p>
+        <div class="flex gap-2 mt-6">
+          <button onclick="copyInsight('${esc(ins.insight_text)}')" class="flex-1 py-3 bg-slate-50 hover:bg-slate-100 text-slate-700 font-bold rounded-xl flex items-center justify-center gap-2 transition-all text-sm border border-slate-100">
+            <span class="material-symbols-outlined text-lg">content_copy</span>Copy insight
+          </button>
+          <button onclick="upvoteInsight('${ins.id}', this)" class="py-3 px-4 bg-slate-50 hover:bg-primary/5 hover:text-primary text-slate-500 font-bold rounded-xl flex items-center gap-1.5 transition-all text-sm border border-slate-100">
+            <span class="material-symbols-outlined text-sm">thumb_up</span>${ins.upvotes}
+          </button>
+        </div>
+        <div class="mt-3 flex items-center gap-2">
+          ${ins.category ? `<span class="text-[10px] font-bold text-slate-400 uppercase tracking-widest">${esc(ins.category)}</span>` : ''}
+          <span class="text-[10px] text-slate-400 font-medium">${fmtDate(ins.created_at)}</span>
+        </div>
+      </article>`;
+  });
+
+  grid.innerHTML = html;
+}
+
+async function generateInsight() {
+  const query = document.getElementById('insight-query').value.trim();
+  const datasetId = document.getElementById('dataset-select').value;
+  if (!query) { showError('Please enter a question to explore.'); return; }
+  if (!datasetId) { showError('Please select a dataset.'); return; }
+
+  const btn = document.getElementById('gen-btn');
+  const icon = document.getElementById('gen-icon');
+  const text = document.getElementById('gen-text');
+  btn.disabled = true;
+  icon.textContent = 'progress_activity';
+  icon.classList.add('animate-spin');
+  text.textContent = 'Generating...';
+  hideError();
+
+  try {
+    const insight = await apiFetch('/insights/generate', {
+      method: 'POST',
+      body: JSON.stringify({ query, dataset_id: datasetId, sample_rows: 50 })
+    });
+
+    // Show generated insight prominently
+    const container = document.getElementById('generated-insight-container');
+    container.classList.remove('hidden');
+    container.innerHTML = `
+      <div class="bg-gradient-to-r from-primary/5 to-primary/10 border border-primary/20 rounded-2xl p-8">
+        <div class="flex items-start justify-between mb-4">
+          <div class="flex items-center gap-3">
+            <span class="material-symbols-outlined text-primary text-2xl">auto_awesome</span>
+            <span class="text-xs font-extrabold text-primary uppercase tracking-widest">Newly Generated</span>
+          </div>
+          <button onclick="copyInsight('${esc(insight.insight_text)}')" class="text-primary text-xs font-bold flex items-center gap-1.5 hover:underline">
+            <span class="material-symbols-outlined text-sm">content_copy</span> Copy
+          </button>
+        </div>
+        <h3 class="text-xl font-extrabold text-slate-900 mb-3">${esc(insight.title)}</h3>
+        <p class="text-slate-700 leading-relaxed font-medium">${esc(insight.insight_text)}</p>
+        <p class="text-xs text-slate-400 mt-4 font-medium">Generated ${fmtDate(insight.created_at)}</p>
+      </div>`;
+
+    // Reload insights list
+    allInsights = [insight, ...allInsights.filter(i => i.id !== insight.id)];
+    renderInsights(allInsights);
+    showToast('Insight generated!');
+    document.getElementById('insight-query').value = '';
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  } catch (err) {
+    showError(err.message);
+  } finally {
+    btn.disabled = false;
+    icon.textContent = 'magic_button';
+    icon.classList.remove('animate-spin');
+    text.textContent = 'Generate insight';
+  }
+}
+
+function handleSearch() {
+  clearTimeout(searchTimeout);
+  searchTimeout = setTimeout(async () => {
+    const q = document.getElementById('search-input').value.trim();
+    if (q.length < 3) {
+      renderInsights(allInsights);
+      return;
+    }
+    try {
+      const results = await apiFetch(`/insights/similar?query=${encodeURIComponent(q)}&top_k=10`);
+      renderInsights(results);
+    } catch (err) {
+      // Fallback to local filter
+      const filtered = allInsights.filter(i =>
+        i.title.toLowerCase().includes(q.toLowerCase()) ||
+        i.insight_text.toLowerCase().includes(q.toLowerCase())
+      );
+      renderInsights(filtered);
+    }
+  }, 400);
+}
+
+async function upvoteInsight(id, btn) {
+  try {
+    const updated = await apiFetch(`/insights/${id}/upvote`, { method: 'POST' });
+    // Update count in all insights
+    allInsights = allInsights.map(i => i.id === id ? updated : i);
+    showToast('Upvoted!');
+    btn.querySelector('span:last-child') && (btn.innerHTML = `<span class="material-symbols-outlined text-sm">thumb_up</span>${updated.upvotes}`);
+  } catch (err) { showToast(err.message, 'error'); }
+}
+
+function copyInsight(text) {
+  navigator.clipboard.writeText(text).then(() => showToast('Insight copied to clipboard!'));
+}
+
+function setSuggestion(el) {
+  document.getElementById('insight-query').value = el.textContent;
+}
+
+function showError(msg) {
+  const el = document.getElementById('error-banner');
+  el.textContent = msg; el.classList.remove('hidden');
+}
+function hideError() { document.getElementById('error-banner').classList.add('hidden'); }
+
+function esc(s) { return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;'); }
+
+init();
+</script>
+</body>
+</html>

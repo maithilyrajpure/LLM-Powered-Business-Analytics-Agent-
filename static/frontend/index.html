@@ -1,0 +1,17 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8"/>
+<title>Atelier AI</title>
+</head>
+<body>
+<script>
+  if (localStorage.getItem('token')) {
+    window.location.href = '/dashboard';
+  } else {
+    window.location.href = '/login';
+  }
+</script>
+<p>Redirecting... <a href="/login">Click here</a></p>
+</body>
+</html>

@@ -1,0 +1,381 @@
+<!DOCTYPE html>
+<html class="light" lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Atelier AI - AI Chat</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Manrope:wght@700;800&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+<style>
+  .material-symbols-outlined { font-variation-settings:'FILL' 0,'wght' 400,'GRAD' 0,'opsz' 24; }
+  body { font-family:'Inter',sans-serif; -webkit-font-smoothing:antialiased; }
+  h1,h2,h3,h4 { font-family:'Manrope',sans-serif; letter-spacing:-0.02em; }
+  .scrollbar-hide::-webkit-scrollbar { display:none; }
+  .scrollbar-hide { -ms-overflow-style:none; scrollbar-width:none; }
+  .typing-dot { animation: typing 1.2s infinite; }
+  .typing-dot:nth-child(2) { animation-delay:.2s; }
+  .typing-dot:nth-child(3) { animation-delay:.4s; }
+  @keyframes typing { 0%,60%,100%{opacity:.3;transform:translateY(0)} 30%{opacity:1;transform:translateY(-4px)} }
+</style>
+<script id="tailwind-config">
+tailwind.config = {
+  darkMode:"class",
+  theme:{ extend:{
+    colors:{
+      "primary-dim":"#004fab","secondary":"#526074","on-background":"#2a3439",
+      "primary-fixed":"#d8e2ff","tertiary-container":"#d3ceef","on-surface-variant":"#566166",
+      "surface-container-lowest":"#ffffff","on-tertiary":"#fcf7ff","tertiary-dim":"#53506b",
+      "tertiary-fixed":"#d3ceef","error":"#9f403d","on-secondary-fixed":"#324053",
+      "surface-container-high":"#e1e9ee","on-secondary":"#f8f8ff","surface-container-highest":"#d9e4ea",
+      "surface-variant":"#d9e4ea","secondary-fixed":"#d5e3fc","on-secondary-container":"#455367",
+      "surface-container":"#e8eff3","on-primary":"#f7f7ff","secondary-container":"#d5e3fc",
+      "on-tertiary-fixed":"#34314b","on-primary-container":"#004eaa","on-secondary-fixed-variant":"#4e5c71",
+      "on-error-container":"#752121","background":"#f7f9fb","primary-fixed-dim":"#c3d4ff",
+      "outline-variant":"#a9b4b9","surface-dim":"#cfdce3","on-tertiary-fixed-variant":"#504e69",
+      "primary-container":"#d8e2ff","on-tertiary-container":"#47445f","surface-tint":"#005ac2",
+      "surface":"#f7f9fb","outline":"#717c82","surface-bright":"#f7f9fb","surface-container-low":"#f0f4f7",
+      "primary":"#005ac2","tertiary-fixed-dim":"#c5c0e0","error-container":"#fe8983","tertiary":"#5f5c78",
+      "on-surface":"#2a3439","error-dim":"#4e0309","on-error":"#fff7f6","on-primary-fixed-variant":"#0057bd",
+      "secondary-fixed-dim":"#c7d5ed","inverse-primary":"#4d8eff","on-primary-fixed":"#003c86",
+      "secondary-dim":"#465468","inverse-on-surface":"#9a9d9f"
+    },
+    borderRadius:{"DEFAULT":"0.25rem","lg":"0.5rem","xl":"0.75rem","2xl":"1rem","3xl":"1.5rem","full":"9999px"}
+  }}
+}
+</script>
+</head>
+<body class="bg-surface text-on-surface flex min-h-screen overflow-hidden">
+<script src="/static/frontend/api.js"></script>
+
+<!-- Sidebar -->
+<aside class="flex flex-col h-full py-6 px-4 bg-white h-screen w-64 border-r border-slate-100 shrink-0 sticky top-0">
+  <div class="mb-8 px-2 flex items-center gap-3">
+    <div class="w-9 h-9 rounded-xl bg-primary flex items-center justify-center text-white shadow-lg shadow-primary/20">
+      <span class="material-symbols-outlined text-base">auto_awesome</span>
+    </div>
+    <div>
+      <h1 class="text-xl font-bold tracking-tight text-slate-900">Atelier AI</h1>
+      <p class="text-[10px] uppercase tracking-widest text-slate-400 font-bold">Intelligent Canvas</p>
+    </div>
+  </div>
+  <nav class="flex-1 space-y-1">
+    <a class="flex items-center gap-3 px-3 py-2.5 rounded-xl text-slate-500 hover:text-slate-900 hover:bg-slate-50 transition-all duration-200" href="/dashboard">
+      <span class="material-symbols-outlined text-[22px]">dashboard</span><span class="font-medium">Dashboard</span>
+    </a>
+    <a class="flex items-center gap-3 px-3 py-2.5 rounded-xl text-slate-500 hover:text-slate-900 hover:bg-slate-50 transition-all duration-200" href="/datasets-page">
+      <span class="material-symbols-outlined text-[22px]">database</span><span class="font-medium">Datasets</span>
+    </a>
+    <a class="flex items-center gap-3 px-3 py-2.5 rounded-xl text-primary font-semibold bg-primary-container/30 active:scale-[0.98] transition-all duration-200" href="/chat">
+      <span class="material-symbols-outlined text-[22px]">smart_toy</span><span class="font-medium">AI Chat</span>
+    </a>
+    <a class="flex items-center gap-3 px-3 py-2.5 rounded-xl text-slate-500 hover:text-slate-900 hover:bg-slate-50 transition-all duration-200" href="/insights-page">
+      <span class="material-symbols-outlined text-[22px]">lightbulb</span><span class="font-medium">Insights</span>
+    </a>
+    <a class="flex items-center gap-3 px-3 py-2.5 rounded-xl text-slate-500 hover:text-slate-900 hover:bg-slate-50 transition-all duration-200" href="/analytics-page">
+      <span class="material-symbols-outlined text-[22px]">analytics</span><span class="font-medium">Analytics</span>
+    </a>
+  </nav>
+  <div class="mt-auto pt-6 border-t border-slate-100 space-y-1">
+    <button onclick="logout()" class="w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-slate-500 hover:text-red-600 hover:bg-red-50 transition-all duration-200">
+      <span class="material-symbols-outlined text-[22px]">logout</span><span class="font-medium text-sm">Sign Out</span>
+    </button>
+  </div>
+</aside>
+
+<!-- Main -->
+<main class="flex-1 flex flex-col h-screen relative bg-surface">
+  <!-- Top nav -->
+  <header class="flex justify-between items-center h-16 px-8 w-full border-b border-slate-100 bg-white/80 backdrop-blur-xl sticky top-0 z-40">
+    <div class="flex items-center gap-3">
+      <label class="text-xs font-bold text-slate-500 uppercase tracking-widest">Dataset</label>
+      <select id="dataset-select" onchange="onDatasetChange()"
+        class="bg-surface-container-low border border-outline-variant/20 rounded-full px-4 py-2 text-sm font-semibold focus:ring-2 focus:ring-primary/20 outline-none min-w-[200px]">
+        <option value="">— Select dataset —</option>
+      </select>
+      <button onclick="clearChat()" class="ml-2 flex items-center gap-1.5 text-xs font-bold text-slate-500 hover:text-primary transition-colors px-3 py-2 rounded-full hover:bg-slate-100">
+        <span class="material-symbols-outlined text-sm">refresh</span> New Chat
+      </button>
+    </div>
+    <div class="flex items-center gap-3">
+      <div class="text-right hidden sm:block">
+        <p class="text-xs font-bold text-on-surface user-name-display">User</p>
+        <p class="text-[10px] text-on-surface-variant font-medium">Administrator</p>
+      </div>
+      <div class="w-9 h-9 rounded-full bg-primary/10 flex items-center justify-center text-primary">
+        <span class="material-symbols-outlined text-sm">person</span>
+      </div>
+    </div>
+  </header>
+
+  <!-- Chat area -->
+  <section id="chat-section" class="flex-1 overflow-y-auto px-6 py-12 md:px-24 scrollbar-hide">
+    <div id="chat-messages" class="max-w-4xl mx-auto space-y-12">
+      <!-- Welcome state -->
+      <div id="welcome-state" class="text-center py-8 space-y-4">
+        <h2 class="text-4xl md:text-5xl font-extrabold text-on-surface tracking-tight">How can I help your data breathe?</h2>
+        <p class="text-on-surface-variant max-w-lg mx-auto text-base leading-relaxed">Ask complex questions about your active datasets. I can perform cross-tabulations, visualize trends, or summarize anomalies.</p>
+        <div id="dataset-warning" class="hidden mt-6 inline-flex items-center gap-2 bg-amber-50 border border-amber-200 text-amber-700 px-4 py-2 rounded-full text-sm font-semibold">
+          <span class="material-symbols-outlined text-sm">warning</span>
+          Please select a dataset above to start chatting
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Input -->
+  <div class="sticky bottom-0 bg-white/90 backdrop-blur-xl border-t border-slate-100 px-6 py-4 md:px-24">
+    <div class="max-w-4xl mx-auto">
+      <!-- Follow-up suggestions -->
+      <div id="followup-chips" class="hidden flex gap-2 mb-3 flex-wrap"></div>
+      <div class="flex items-end gap-3 bg-surface-container-low border border-outline-variant/20 rounded-2xl p-3 focus-within:border-primary/30 focus-within:bg-white transition-all shadow-sm">
+        <textarea id="message-input" rows="1"
+          class="flex-1 bg-transparent border-none focus:ring-0 text-sm text-on-surface resize-none placeholder-on-surface-variant/50 font-medium outline-none max-h-32 scrollbar-hide py-1"
+          placeholder="Ask anything about your data..."
+          onkeydown="handleKeyDown(event)"
+          oninput="autoResize(this)"></textarea>
+        <button onclick="sendMessage()" id="send-btn"
+          class="w-10 h-10 bg-primary text-white rounded-xl flex items-center justify-center shadow-lg shadow-primary/25 hover:bg-primary-dim transition-all hover:scale-105 active:scale-95 shrink-0">
+          <span class="material-symbols-outlined text-lg" id="send-icon">send</span>
+        </button>
+      </div>
+      <p class="text-[10px] text-slate-400 text-center mt-2 font-medium">AI can make mistakes. Verify important information.</p>
+    </div>
+  </div>
+</main>
+
+<script>
+requireAuth();
+fillUserNav();
+
+let conversationHistory = [];
+let currentDatasetId = null;
+let sessionId = null;
+let isTyping = false;
+
+async function init() {
+  const datasets = await apiFetch('/datasets/');
+  const sel = document.getElementById('dataset-select');
+  datasets.forEach(d => {
+    const o = document.createElement('option');
+    o.value = d.id; o.textContent = d.name; sel.appendChild(o);
+  });
+  const params = new URLSearchParams(location.search);
+  const pid = params.get('dataset');
+  if (pid && datasets.find(d => d.id === pid)) {
+    sel.value = pid;
+    onDatasetChange();
+  } else if (datasets.length) {
+    sel.value = datasets[0].id;
+    onDatasetChange();
+  } else {
+    document.getElementById('dataset-warning').classList.remove('hidden');
+  }
+}
+
+function onDatasetChange() {
+  currentDatasetId = document.getElementById('dataset-select').value;
+  if (currentDatasetId) {
+    document.getElementById('dataset-warning').classList.add('hidden');
+  } else {
+    document.getElementById('dataset-warning').classList.remove('hidden');
+  }
+}
+
+function clearChat() {
+  conversationHistory = [];
+  sessionId = null;
+  const container = document.getElementById('chat-messages');
+  container.innerHTML = `
+    <div id="welcome-state" class="text-center py-8 space-y-4">
+      <h2 class="text-4xl md:text-5xl font-extrabold text-on-surface tracking-tight">How can I help your data breathe?</h2>
+      <p class="text-on-surface-variant max-w-lg mx-auto text-base leading-relaxed">Ask complex questions about your active datasets. I can perform cross-tabulations, visualize trends, or summarize anomalies.</p>
+    </div>`;
+  document.getElementById('followup-chips').classList.add('hidden');
+  document.getElementById('followup-chips').innerHTML = '';
+}
+
+function handleKeyDown(e) {
+  if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); sendMessage(); }
+}
+
+function autoResize(el) {
+  el.style.height = 'auto';
+  el.style.height = Math.min(el.scrollHeight, 128) + 'px';
+}
+
+async function sendMessage() {
+  const input = document.getElementById('message-input');
+  const message = input.value.trim();
+  if (!message || isTyping) return;
+  if (!currentDatasetId) { showToast('Please select a dataset first', 'warning'); return; }
+
+  // Hide welcome, clear input
+  document.getElementById('welcome-state')?.remove();
+  input.value = '';
+  input.style.height = 'auto';
+  document.getElementById('followup-chips').classList.add('hidden');
+
+  // Append user message
+  appendMessage('user', message);
+  conversationHistory.push({ role: 'user', content: message });
+
+  // Show typing indicator
+  const typingId = showTyping();
+  isTyping = true;
+
+  const btn = document.getElementById('send-btn');
+  const icon = document.getElementById('send-icon');
+  btn.disabled = true;
+  icon.textContent = 'hourglass_empty';
+
+  try {
+    const result = await apiFetch('/analytics/chat', {
+      method: 'POST',
+      body: JSON.stringify({
+        message,
+        dataset_id: currentDatasetId,
+        conversation_history: conversationHistory.slice(-10),
+        session_id: sessionId
+      })
+    });
+    sessionId = result.session_id;
+    removeTyping(typingId);
+    conversationHistory.push({ role: 'assistant', content: result.message });
+    appendAIMessage(result);
+  } catch (err) {
+    removeTyping(typingId);
+    appendMessage('error', err.message);
+  } finally {
+    isTyping = false;
+    btn.disabled = false;
+    icon.textContent = 'send';
+    scrollToBottom();
+  }
+}
+
+function appendMessage(role, content) {
+  const container = document.getElementById('chat-messages');
+  const div = document.createElement('div');
+  if (role === 'user') {
+    div.className = 'flex justify-end';
+    div.innerHTML = `
+      <div class="bg-secondary-container text-on-secondary-container px-7 py-5 rounded-[2rem] rounded-tr-none max-w-[80%] shadow-sm border border-secondary-fixed-dim/20">
+        <p class="text-base leading-relaxed">${esc(content)}</p>
+      </div>`;
+  } else if (role === 'error') {
+    div.className = 'flex justify-start';
+    div.innerHTML = `
+      <div class="bg-red-50 border border-red-200 px-6 py-4 rounded-2xl max-w-[90%]">
+        <p class="text-sm text-red-600 font-medium">${esc(content)}</p>
+      </div>`;
+  }
+  container.appendChild(div);
+  scrollToBottom();
+}
+
+function appendAIMessage(result) {
+  const container = document.getElementById('chat-messages');
+  const div = document.createElement('div');
+  div.className = 'flex justify-start';
+
+  let dataHtml = '';
+  if (result.data_summary && result.data_summary.columns && result.data_summary.rows) {
+    const cols = result.data_summary.columns;
+    const rows = result.data_summary.rows.slice(0, 8);
+    dataHtml = `
+      <div class="mt-5 bg-surface-container-low rounded-2xl overflow-hidden border border-outline-variant/10">
+        <div class="overflow-x-auto">
+          <table class="w-full text-left text-xs">
+            <thead class="bg-surface-container">
+              <tr>${cols.map(c => `<th class="px-3 py-2 font-bold text-on-surface-variant uppercase tracking-wider whitespace-nowrap">${esc(String(c))}</th>`).join('')}</tr>
+            </thead>
+            <tbody class="divide-y divide-slate-100">
+              ${rows.map(row => `<tr class="hover:bg-white/60">${(Array.isArray(row)?row:Object.values(row)).map(v => `<td class="px-3 py-2 text-on-surface truncate max-w-[120px]">${esc(String(v??''))}</td>`).join('')}</tr>`).join('')}
+            </tbody>
+          </table>
+        </div>
+      </div>`;
+  }
+
+  let sqlHtml = '';
+  if (result.sql_used) {
+    sqlHtml = `
+      <div class="mt-4 bg-slate-900 rounded-xl p-4 font-mono text-xs text-slate-300 overflow-auto max-h-32">
+        <pre class="whitespace-pre-wrap">${esc(result.sql_used)}</pre>
+      </div>`;
+  }
+
+  div.innerHTML = `
+    <div class="bg-white border border-outline-variant/10 p-1.5 rounded-2xl max-w-[90%] shadow-md">
+      <div class="px-8 py-7 space-y-4">
+        <div class="flex items-center gap-2.5 mb-2">
+          <span class="material-symbols-outlined text-primary text-[20px]">smart_toy</span>
+          <span class="text-[11px] font-extrabold uppercase tracking-[0.15em] text-primary">Intelligence Output</span>
+        </div>
+        <p class="text-base text-on-surface leading-relaxed">${formatMessage(result.message)}</p>
+        ${dataHtml}
+        ${sqlHtml}
+      </div>
+    </div>`;
+  container.appendChild(div);
+
+  // Follow-up suggestions
+  if (result.follow_up_questions && result.follow_up_questions.length) {
+    const chips = document.getElementById('followup-chips');
+    chips.classList.remove('hidden');
+    chips.innerHTML = result.follow_up_questions.slice(0, 4).map(q =>
+      `<button onclick="setFollowup(this)" class="text-xs font-bold bg-primary-container/30 text-primary px-4 py-1.5 rounded-full hover:bg-primary/10 transition-colors border border-primary/10">${esc(q)}</button>`
+    ).join('');
+  }
+
+  scrollToBottom();
+}
+
+function setFollowup(el) {
+  document.getElementById('message-input').value = el.textContent;
+  document.getElementById('message-input').focus();
+}
+
+function showTyping() {
+  const id = 'typing-' + Date.now();
+  const container = document.getElementById('chat-messages');
+  const div = document.createElement('div');
+  div.id = id;
+  div.className = 'flex justify-start';
+  div.innerHTML = `
+    <div class="bg-white border border-outline-variant/10 px-6 py-5 rounded-2xl shadow-sm">
+      <div class="flex items-center gap-1.5 h-5">
+        <span class="typing-dot w-2 h-2 bg-primary/40 rounded-full"></span>
+        <span class="typing-dot w-2 h-2 bg-primary/40 rounded-full"></span>
+        <span class="typing-dot w-2 h-2 bg-primary/40 rounded-full"></span>
+      </div>
+    </div>`;
+  container.appendChild(div);
+  scrollToBottom();
+  return id;
+}
+
+function removeTyping(id) {
+  document.getElementById(id)?.remove();
+}
+
+function scrollToBottom() {
+  const s = document.getElementById('chat-section');
+  s.scrollTop = s.scrollHeight;
+}
+
+function formatMessage(text) {
+  // Bold **text**, code `text`
+  return esc(text)
+    .replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>')
+    .replace(/`(.*?)`/g, '<code class="bg-slate-100 px-1.5 py-0.5 rounded text-sm font-mono text-primary">$1</code>')
+    .replace(/\n/g, '<br>');
+}
+
+function esc(s) { return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
+
+init();
+</script>
+</body>
+</html>

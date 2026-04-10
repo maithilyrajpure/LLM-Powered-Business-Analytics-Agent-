@@ -1,0 +1,428 @@
+<!DOCTYPE html>
+<html class="light" lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Datasets | Atelier AI</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght@100..700&display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+tailwind.config = {
+  darkMode: "class",
+  theme: { extend: {
+    colors: {
+      "primary-dim":"#004fab","secondary":"#526074","on-background":"#2a3439","primary-fixed":"#d8e2ff",
+      "tertiary-container":"#d3ceef","on-surface-variant":"#566166","surface-container-lowest":"#ffffff",
+      "on-tertiary":"#fcf7ff","tertiary-dim":"#53506b","tertiary-fixed":"#d3ceef","error":"#9f403d",
+      "on-secondary-fixed":"#324053","surface-container-high":"#e1e9ee","on-secondary":"#f8f8ff",
+      "surface-container-highest":"#d9e4ea","surface-variant":"#d9e4ea","secondary-fixed":"#d5e3fc",
+      "on-secondary-container":"#455367","surface-container":"#e8eff3","on-primary":"#f7f7ff",
+      "secondary-container":"#d5e3fc","on-tertiary-fixed":"#34314b","on-primary-container":"#004eaa",
+      "on-secondary-fixed-variant":"#4e5c71","on-error-container":"#752121","background":"#f7f9fb",
+      "primary-fixed-dim":"#c3d4ff","outline-variant":"#a9b4b9","surface-dim":"#cfdce3",
+      "on-tertiary-fixed-variant":"#504e69","primary-container":"#d8e2ff","on-tertiary-container":"#47445f",
+      "surface-tint":"#005ac2","surface":"#f7f9fb","outline":"#717c82","surface-bright":"#f7f9fb",
+      "surface-container-low":"#f0f4f7","primary":"#005ac2","tertiary-fixed-dim":"#c5c0e0",
+      "error-container":"#fe8983","tertiary":"#5f5c78","on-surface":"#2a3439","error-dim":"#4e0309",
+      "on-error":"#fff7f6","on-primary-fixed-variant":"#0057bd","secondary-fixed-dim":"#c7d5ed",
+      "inverse-primary":"#4d8eff","on-primary-fixed":"#003c86","secondary-dim":"#465468","inverse-on-surface":"#9a9d9f"
+    },
+    borderRadius: {"DEFAULT":"0.25rem","lg":"0.5rem","xl":"1rem","2xl":"1rem","3xl":"1.5rem","full":"9999px"},
+    fontFamily: {"headline":["Manrope"],"body":["Inter"],"label":["Inter"]}
+  }}
+}
+</script>
+<style>
+  body { font-family: 'Inter', sans-serif; line-height: 1.6; }
+  h1,h2,h3,h4 { font-family: 'Manrope', sans-serif; line-height: 1.2; }
+  .material-symbols-outlined { font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24; }
+  .card-shadow { box-shadow: 0 4px 20px -2px rgba(0,0,0,.05),0 2px 10px -2px rgba(0,0,0,.03); }
+  .card-shadow-hover:hover { box-shadow: 0 10px 30px -4px rgba(0,0,0,.08),0 4px 15px -4px rgba(0,0,0,.04); }
+  .table-row-spacing { border-spacing: 0 8px; border-collapse: separate; }
+</style>
+</head>
+<body class="bg-surface text-on-surface">
+<script src="/static/frontend/api.js"></script>
+<div class="flex h-screen overflow-hidden">
+<!-- Sidebar -->
+<aside class="hidden md:flex flex-col h-full py-6 px-4 bg-slate-50 w-64 shrink-0 transition-all border-r border-slate-200/50">
+  <div class="mb-10 px-2 flex items-center gap-3">
+    <div class="w-10 h-10 rounded-xl bg-primary flex items-center justify-center shadow-lg shadow-primary/20">
+      <span class="material-symbols-outlined text-on-primary">database</span>
+    </div>
+    <div>
+      <h1 class="text-xl font-bold tracking-tight text-slate-900">Atelier AI</h1>
+      <p class="text-[10px] uppercase tracking-widest font-bold text-on-surface-variant/70">Intelligent Canvas</p>
+    </div>
+  </div>
+  <nav class="flex-1 space-y-1.5">
+    <a class="flex items-center gap-3 px-3 py-2.5 rounded-xl text-slate-500 hover:bg-white hover:shadow-sm transition-all" href="/dashboard">
+      <span class="material-symbols-outlined">dashboard</span><span class="font-medium text-sm">Dashboard</span>
+    </a>
+    <a class="flex items-center gap-3 px-3 py-2.5 rounded-xl text-primary font-semibold bg-white shadow-sm ring-1 ring-black/5 transition-all" href="/datasets-page">
+      <span class="material-symbols-outlined">database</span><span class="font-medium text-sm">Datasets</span>
+    </a>
+    <a class="flex items-center gap-3 px-3 py-2.5 rounded-xl text-slate-500 hover:bg-white hover:shadow-sm transition-all" href="/chat">
+      <span class="material-symbols-outlined">smart_toy</span><span class="font-medium text-sm">AI Chat</span>
+    </a>
+    <a class="flex items-center gap-3 px-3 py-2.5 rounded-xl text-slate-500 hover:bg-white hover:shadow-sm transition-all" href="/insights-page">
+      <span class="material-symbols-outlined">lightbulb</span><span class="font-medium text-sm">Insights</span>
+    </a>
+    <a class="flex items-center gap-3 px-3 py-2.5 rounded-xl text-slate-500 hover:bg-white hover:shadow-sm transition-all" href="/analytics-page">
+      <span class="material-symbols-outlined">analytics</span><span class="font-medium text-sm">Analytics</span>
+    </a>
+  </nav>
+  <div class="pt-6 space-y-1.5 border-t border-slate-200/50">
+    <button onclick="logout()" class="w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-slate-500 hover:text-red-600 hover:bg-red-50 transition-all">
+      <span class="material-symbols-outlined">logout</span><span class="font-medium text-sm">Sign Out</span>
+    </button>
+  </div>
+</aside>
+
+<!-- Main -->
+<main class="flex-1 flex flex-col min-w-0 bg-surface">
+  <header class="flex justify-between items-center h-16 px-8 w-full sticky top-0 z-40 bg-white/80 backdrop-blur-xl border-b border-outline-variant/10">
+    <div class="flex items-center gap-4 flex-1">
+      <div class="relative w-full max-w-md">
+        <span class="material-symbols-outlined absolute left-4 top-1/2 -translate-y-1/2 text-on-surface-variant text-base">search</span>
+        <input id="search-input" oninput="filterDatasets()" class="w-full bg-surface-container-low border-none rounded-full py-2.5 pl-12 pr-4 text-sm focus:ring-2 focus:ring-primary/20 placeholder:text-on-surface-variant/50 transition-shadow outline-none" placeholder="Search datasets..." type="text"/>
+      </div>
+    </div>
+    <div class="flex items-center gap-4 text-slate-600">
+      <span class="text-sm font-bold user-name-display"></span>
+    </div>
+  </header>
+
+  <div class="flex-1 overflow-y-auto p-8 space-y-10">
+    <!-- Header -->
+    <div class="flex justify-between items-center">
+      <div class="space-y-1">
+        <h2 class="text-3xl font-extrabold tracking-tight text-on-surface">Data Assets</h2>
+        <p class="text-on-surface-variant text-sm font-medium">Manage, curate, and explore your organization's intelligent datasets.</p>
+      </div>
+      <button onclick="openUploadModal()"
+        class="bg-primary hover:bg-primary-dim text-on-primary px-8 py-3.5 rounded-2xl font-bold flex items-center gap-2.5 shadow-xl shadow-primary/20 transition-all hover:scale-[1.02] active:scale-95 group">
+        <span class="material-symbols-outlined text-xl transition-transform group-hover:-translate-y-0.5">upload_file</span>
+        Upload CSV
+      </button>
+    </div>
+
+    <!-- Bento Grid -->
+    <div class="grid grid-cols-12 gap-8 items-start">
+      <!-- Left: Dataset List -->
+      <div class="col-span-12 lg:col-span-4 space-y-5">
+        <div class="flex items-center justify-between px-1">
+          <span class="text-[11px] font-bold uppercase tracking-[0.2em] text-on-surface-variant/80">Active Repositories</span>
+          <span id="dataset-count" class="text-[10px] font-bold text-primary bg-primary-container/40 px-2.5 py-1 rounded-full border border-primary/10">0 Total</span>
+        </div>
+        <div id="dataset-list" class="space-y-4">
+          <div class="text-center py-8 text-slate-400 text-sm">Loading datasets...</div>
+        </div>
+      </div>
+
+      <!-- Right: Selected Dataset Preview -->
+      <div class="col-span-12 lg:col-span-8 space-y-8">
+        <div id="dataset-preview" class="bg-white p-8 rounded-xl card-shadow border border-outline-variant/10">
+          <div class="text-center py-16 text-slate-400">
+            <span class="material-symbols-outlined text-5xl mb-4 block">table_chart</span>
+            <p class="font-medium">Select a dataset from the left to preview it</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</main>
+</div>
+
+<!-- Upload Modal -->
+<div id="upload-modal" class="hidden fixed inset-0 bg-black/50 z-50 flex items-center justify-center p-4">
+  <div class="bg-white rounded-2xl shadow-2xl w-full max-w-md p-8">
+    <div class="flex items-center justify-between mb-6">
+      <h3 class="text-xl font-extrabold text-slate-900">Upload Dataset</h3>
+      <button onclick="closeUploadModal()" class="w-8 h-8 flex items-center justify-center rounded-lg hover:bg-slate-100 transition-colors">
+        <span class="material-symbols-outlined text-lg text-slate-400">close</span>
+      </button>
+    </div>
+    <div id="upload-error" class="hidden mb-4 p-3 bg-red-50 border border-red-200 text-red-700 rounded-xl text-sm font-medium"></div>
+    <div class="space-y-4">
+      <div>
+        <label class="block text-xs font-bold text-slate-500 uppercase tracking-widest mb-2">Dataset Name *</label>
+        <input id="upload-name" type="text" placeholder="e.g. Q4 Sales Data"
+          class="w-full bg-slate-50 border border-slate-200 rounded-xl px-4 py-3 text-sm focus:ring-2 focus:ring-primary/20 outline-none"/>
+      </div>
+      <div>
+        <label class="block text-xs font-bold text-slate-500 uppercase tracking-widest mb-2">Description</label>
+        <input id="upload-desc" type="text" placeholder="Optional description"
+          class="w-full bg-slate-50 border border-slate-200 rounded-xl px-4 py-3 text-sm focus:ring-2 focus:ring-primary/20 outline-none"/>
+      </div>
+      <div>
+        <label class="block text-xs font-bold text-slate-500 uppercase tracking-widest mb-2">CSV File *</label>
+        <div class="border-2 border-dashed border-slate-200 rounded-xl p-6 text-center cursor-pointer hover:border-primary/40 transition-colors" onclick="document.getElementById('file-input').click()">
+          <input id="file-input" type="file" accept=".csv" class="hidden" onchange="handleFileSelect(event)"/>
+          <span class="material-symbols-outlined text-3xl text-slate-300 mb-2 block">upload</span>
+          <p class="text-sm text-slate-500 font-medium" id="file-label">Click to select a CSV file (max 50MB)</p>
+        </div>
+      </div>
+      <div class="flex gap-3 pt-2">
+        <button onclick="closeUploadModal()" class="flex-1 py-3 border border-slate-200 rounded-xl text-slate-600 font-bold text-sm hover:bg-slate-50 transition-colors">Cancel</button>
+        <button onclick="uploadDataset()" id="upload-btn"
+          class="flex-1 py-3 bg-primary text-white rounded-xl font-bold text-sm shadow-lg shadow-primary/20 hover:bg-primary-dim transition-colors flex items-center justify-center gap-2">
+          <span id="upload-text">Upload</span>
+          <span id="upload-spinner" class="hidden material-symbols-outlined animate-spin text-sm">progress_activity</span>
+        </button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+requireAuth();
+fillUserNav();
+
+let allDatasets = [];
+let selectedDataset = null;
+
+async function init() {
+  try {
+    allDatasets = await apiFetch('/datasets/');
+    renderDatasetList(allDatasets);
+    document.getElementById('dataset-count').textContent = allDatasets.length + ' Total';
+    if (allDatasets.length > 0) selectDataset(allDatasets[0]);
+  } catch (err) {
+    document.getElementById('dataset-list').innerHTML = `<p class="text-center text-red-500 text-sm">${esc(err.message)}</p>`;
+  }
+}
+
+function filterDatasets() {
+  const q = document.getElementById('search-input').value.toLowerCase();
+  const filtered = allDatasets.filter(d => d.name.toLowerCase().includes(q) || (d.description||'').toLowerCase().includes(q));
+  renderDatasetList(filtered);
+}
+
+function renderDatasetList(datasets) {
+  const el = document.getElementById('dataset-list');
+  if (!datasets.length) {
+    el.innerHTML = `<div class="text-center py-8 text-slate-400 text-sm">
+      No datasets found. <button onclick="openUploadModal()" class="text-primary font-bold hover:underline">Upload your first CSV</button>
+    </div>`;
+    return;
+  }
+  const icons = ['analytics','shopping_bag','cloud_sync','bar_chart','table_chart','data_usage'];
+  const colors = ['primary','secondary','tertiary','emerald-600','purple-600','amber-600'];
+  el.innerHTML = datasets.map((d, i) => {
+    const icon = icons[i % icons.length];
+    const color = colors[i % colors.length];
+    const isSelected = selectedDataset && selectedDataset.id === d.id;
+    return `
+    <div onclick="selectDataset(${JSON.stringify(d).replace(/"/g,'&quot;')})"
+      class="group bg-white p-6 rounded-xl transition-all hover:translate-x-1 cursor-pointer ${isSelected ? 'border-l-[6px] border-primary card-shadow' : 'ring-1 ring-outline-variant/10 card-shadow-hover'}">
+      <div class="flex justify-between items-start mb-4">
+        <div class="w-12 h-12 rounded-xl ${isSelected ? 'bg-primary text-white' : 'bg-primary-container/30 text-primary'} flex items-center justify-center transition-colors group-hover:bg-primary group-hover:text-white">
+          <span class="material-symbols-outlined">${icon}</span>
+        </div>
+        <span class="text-[10px] font-extrabold text-on-surface-variant/50 uppercase tracking-widest">${fmt(d.row_count)} ROWS</span>
+      </div>
+      <h4 class="font-bold text-on-surface text-lg mb-2 group-hover:text-primary transition-colors">${esc(d.name)}</h4>
+      <p class="text-xs leading-relaxed text-on-surface-variant mb-4 line-clamp-2 font-medium">${esc(d.description || 'No description')}</p>
+      <div class="flex items-center justify-between">
+        <span class="text-[10px] font-bold text-on-surface-variant/40 flex items-center gap-1.5">
+          <span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span>${fmtDate(d.created_at)}
+        </span>
+        <button onclick="event.stopPropagation(); deleteDataset('${d.id}', '${esc(d.name)}')"
+          class="opacity-0 group-hover:opacity-100 transition-opacity text-red-400 hover:text-red-600">
+          <span class="material-symbols-outlined text-sm">delete</span>
+        </button>
+      </div>
+    </div>`;
+  }).join('');
+}
+
+async function selectDataset(d) {
+  selectedDataset = typeof d === 'string' ? JSON.parse(d) : d;
+  renderDatasetList(allDatasets);
+  const preview = document.getElementById('dataset-preview');
+  preview.innerHTML = `<div class="text-center py-8 text-slate-400 text-sm">Loading preview...</div>`;
+  try {
+    const pdata = await apiFetch(`/datasets/${selectedDataset.id}/preview?limit=5`);
+    renderPreview(selectedDataset, pdata);
+  } catch (err) {
+    renderPreviewMeta(selectedDataset);
+  }
+}
+
+function renderPreviewMeta(d) {
+  const preview = document.getElementById('dataset-preview');
+  preview.innerHTML = `
+    <div class="flex justify-between items-start mb-8">
+      <div>
+        <div class="flex items-center gap-3 mb-3">
+          <span class="text-[10px] font-extrabold text-primary bg-primary-container/40 px-3 py-1 rounded-md uppercase tracking-widest">Selected Dataset</span>
+        </div>
+        <h3 class="text-3xl font-extrabold text-on-surface tracking-tight">${esc(d.name)}</h3>
+        <p class="text-sm text-on-surface-variant mt-2">${esc(d.description || '')}</p>
+      </div>
+      <div class="flex gap-2">
+        <a href="/analytics-page?dataset=${d.id}" class="p-2.5 text-on-surface-variant hover:bg-surface-container-low hover:text-primary rounded-xl transition-all" title="Query">
+          <span class="material-symbols-outlined text-xl">analytics</span>
+        </a>
+        <a href="/chat?dataset=${d.id}" class="p-2.5 text-on-surface-variant hover:bg-surface-container-low hover:text-primary rounded-xl transition-all" title="Chat">
+          <span class="material-symbols-outlined text-xl">smart_toy</span>
+        </a>
+      </div>
+    </div>
+    <div class="grid grid-cols-2 md:grid-cols-3 gap-4">
+      <div class="p-5 rounded-xl bg-surface-container-low/50 border border-outline-variant/10 group hover:border-primary/20">
+        <p class="text-[10px] font-bold text-on-surface-variant mb-2 uppercase tracking-widest">Total Rows</p>
+        <p class="text-2xl font-black text-on-surface group-hover:text-primary transition-colors">${fmt(d.row_count)}</p>
+      </div>
+      <div class="p-5 rounded-xl bg-surface-container-low/50 border border-outline-variant/10 group hover:border-primary/20">
+        <p class="text-[10px] font-bold text-on-surface-variant mb-2 uppercase tracking-widest">Created</p>
+        <p class="text-lg font-black text-on-surface group-hover:text-primary transition-colors">${fmtDate(d.created_at)}</p>
+      </div>
+    </div>
+    <div class="mt-6 flex gap-3">
+      <a href="/analytics-page?dataset=${d.id}" class="flex-1 py-3 bg-primary text-white font-bold rounded-xl text-sm text-center shadow-lg shadow-primary/20 hover:bg-primary-dim transition-colors">Query with AI</a>
+      <a href="/chat?dataset=${d.id}" class="flex-1 py-3 bg-slate-100 text-slate-700 font-bold rounded-xl text-sm text-center hover:bg-slate-200 transition-colors">Chat with Data</a>
+    </div>`;
+}
+
+function renderPreview(d, pdata) {
+  const cols = pdata.columns || [];
+  const rows = pdata.rows || [];
+  const preview = document.getElementById('dataset-preview');
+  preview.innerHTML = `
+    <div class="flex justify-between items-start mb-8">
+      <div>
+        <div class="flex items-center gap-3 mb-3">
+          <span class="text-[10px] font-extrabold text-primary bg-primary-container/40 px-3 py-1 rounded-md uppercase tracking-widest">Selected Dataset</span>
+          <span class="text-on-surface-variant text-xs font-semibold">${fmtDate(d.created_at)}</span>
+        </div>
+        <h3 class="text-3xl font-extrabold text-on-surface tracking-tight">${esc(d.name)}</h3>
+      </div>
+      <div class="flex gap-2">
+        <a href="/analytics-page?dataset=${d.id}" class="p-2.5 text-on-surface-variant hover:bg-surface-container-low hover:text-primary rounded-xl transition-all" title="Query">
+          <span class="material-symbols-outlined text-xl">analytics</span>
+        </a>
+        <a href="/chat?dataset=${d.id}" class="p-2.5 text-on-surface-variant hover:bg-surface-container-low hover:text-primary rounded-xl transition-all" title="Chat">
+          <span class="material-symbols-outlined text-xl">smart_toy</span>
+        </a>
+        <button onclick="deleteDataset('${d.id}', '${esc(d.name)}')" class="p-2.5 text-on-surface-variant hover:bg-red-50 hover:text-red-600 rounded-xl transition-all" title="Delete">
+          <span class="material-symbols-outlined text-xl">delete</span>
+        </button>
+      </div>
+    </div>
+    <div class="grid grid-cols-2 md:grid-cols-4 gap-4 mb-8">
+      <div class="p-5 rounded-xl bg-surface-container-low/50 border border-outline-variant/10 group hover:border-primary/20">
+        <p class="text-[10px] font-bold text-on-surface-variant mb-2 uppercase tracking-widest">Total Rows</p>
+        <p class="text-2xl font-black text-on-surface group-hover:text-primary transition-colors">${fmt(d.row_count)}</p>
+      </div>
+      <div class="p-5 rounded-xl bg-surface-container-low/50 border border-outline-variant/10 group hover:border-primary/20">
+        <p class="text-[10px] font-bold text-on-surface-variant mb-2 uppercase tracking-widest">Columns</p>
+        <p class="text-2xl font-black text-on-surface group-hover:text-primary transition-colors">${cols.length}</p>
+      </div>
+      <div class="p-5 rounded-xl bg-surface-container-low/50 border border-outline-variant/10 group hover:border-primary/20">
+        <p class="text-[10px] font-bold text-on-surface-variant mb-2 uppercase tracking-widest">Table</p>
+        <p class="text-sm font-black text-on-surface font-mono truncate" title="${esc(d.table_name||'')}">${esc(d.table_name||'-')}</p>
+      </div>
+      <div class="p-5 rounded-xl bg-surface-container-low/50 border border-outline-variant/10 group hover:border-primary/20">
+        <p class="text-[10px] font-bold text-on-surface-variant mb-2 uppercase tracking-widest">Status</p>
+        <div class="flex items-center gap-2"><p class="text-2xl font-black text-on-surface group-hover:text-primary">Active</p><span class="w-2.5 h-2.5 rounded-full bg-emerald-500 animate-pulse"></span></div>
+      </div>
+    </div>
+    <div class="space-y-4">
+      <h5 class="text-xs font-black text-on-surface uppercase tracking-[0.15em]">Sample Rows Preview</h5>
+      <div class="overflow-x-auto rounded-xl border border-outline-variant/10">
+        <table class="w-full text-left text-sm">
+          <thead class="bg-surface-container-low">
+            <tr>${cols.slice(0,6).map(c => `<th class="px-4 py-3 text-[10px] font-black uppercase tracking-[0.1em] text-on-surface-variant border-b border-outline-variant/20">${esc(String(c))}</th>`).join('')}</tr>
+          </thead>
+          <tbody class="divide-y divide-slate-50">
+            ${rows.slice(0,5).map(row => `
+              <tr class="hover:bg-primary/5 transition-all">
+                ${(Array.isArray(row) ? row : Object.values(row)).slice(0,6).map(v =>
+                  `<td class="px-4 py-3 text-xs text-on-surface font-medium truncate max-w-[120px]" title="${esc(String(v??''))}">${esc(String(v??''))}</td>`
+                ).join('')}
+              </tr>`).join('')}
+          </tbody>
+        </table>
+      </div>
+      <div class="flex justify-between items-center px-1">
+        <p class="text-[11px] text-on-surface-variant/70 font-bold uppercase tracking-widest">Showing ${Math.min(5, rows.length)} of ${fmt(d.row_count)} rows</p>
+      </div>
+    </div>
+    <div class="mt-6 flex gap-3">
+      <a href="/analytics-page?dataset=${d.id}" class="flex-1 py-3 bg-primary text-white font-bold rounded-xl text-sm text-center shadow-lg shadow-primary/20 hover:bg-primary-dim transition-colors">Query with AI</a>
+      <a href="/chat?dataset=${d.id}" class="flex-1 py-3 bg-slate-100 text-slate-700 font-bold rounded-xl text-sm text-center hover:bg-slate-200 transition-colors">Chat with Data</a>
+    </div>`;
+}
+
+async function deleteDataset(id, name) {
+  if (!confirm(`Delete dataset "${name}"? This cannot be undone.`)) return;
+  try {
+    await apiFetch(`/datasets/${id}`, { method: 'DELETE' });
+    showToast(`Dataset "${name}" deleted`);
+    allDatasets = allDatasets.filter(d => d.id !== id);
+    if (selectedDataset && selectedDataset.id === id) {
+      selectedDataset = null;
+      document.getElementById('dataset-preview').innerHTML = `<div class="text-center py-16 text-slate-400"><span class="material-symbols-outlined text-5xl mb-4 block">table_chart</span><p class="font-medium">Select a dataset from the left to preview it</p></div>`;
+    }
+    document.getElementById('dataset-count').textContent = allDatasets.length + ' Total';
+    renderDatasetList(allDatasets);
+  } catch (err) { showToast(err.message, 'error'); }
+}
+
+function openUploadModal() { document.getElementById('upload-modal').classList.remove('hidden'); }
+function closeUploadModal() {
+  document.getElementById('upload-modal').classList.add('hidden');
+  document.getElementById('upload-error').classList.add('hidden');
+  document.getElementById('upload-name').value = '';
+  document.getElementById('upload-desc').value = '';
+  document.getElementById('file-input').value = '';
+  document.getElementById('file-label').textContent = 'Click to select a CSV file (max 50MB)';
+}
+
+function handleFileSelect(e) {
+  const f = e.target.files[0];
+  document.getElementById('file-label').textContent = f ? f.name : 'Click to select a CSV file (max 50MB)';
+}
+
+async function uploadDataset() {
+  const name = document.getElementById('upload-name').value.trim();
+  const desc = document.getElementById('upload-desc').value.trim();
+  const file = document.getElementById('file-input').files[0];
+  const errEl = document.getElementById('upload-error');
+  errEl.classList.add('hidden');
+  if (!name) { errEl.textContent = 'Dataset name is required.'; errEl.classList.remove('hidden'); return; }
+  if (!file) { errEl.textContent = 'Please select a CSV file.'; errEl.classList.remove('hidden'); return; }
+  const btn = document.getElementById('upload-btn');
+  btn.disabled = true;
+  document.getElementById('upload-text').textContent = 'Uploading...';
+  document.getElementById('upload-spinner').classList.remove('hidden');
+  try {
+    const fd = new FormData();
+    fd.append('file', file);
+    fd.append('name', name);
+    if (desc) fd.append('description', desc);
+    const dataset = await apiUpload('/datasets/upload', fd);
+    showToast(`Dataset "${name}" uploaded successfully!`);
+    allDatasets.unshift(dataset);
+    document.getElementById('dataset-count').textContent = allDatasets.length + ' Total';
+    renderDatasetList(allDatasets);
+    selectDataset(dataset);
+    closeUploadModal();
+  } catch (err) {
+    errEl.textContent = err.message; errEl.classList.remove('hidden');
+  } finally {
+    btn.disabled = false;
+    document.getElementById('upload-text').textContent = 'Upload';
+    document.getElementById('upload-spinner').classList.add('hidden');
+  }
+}
+
+function esc(s) { return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
+
+init();
+</script>
+</body>
+</html>
